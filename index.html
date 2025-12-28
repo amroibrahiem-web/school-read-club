@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>School Read Club | Home</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">📚</div>
+      <div>
+        <div class="club">School Read Club</div>
+        <div class="tag">Read • Share • Shine</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a class="active" href="index.html">Home</a>
+      <a href="books.html">Books</a>
+      <a href="join.html">Join</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero card">
+      <div>
+        <h1>Welcome to <span class="accent">School Read Club</span> ✨</h1>
+        <p class="muted">
+          A fun reading club for students. We read together, talk about stories, and make reading feel exciting.
+        </p>
+
+        <div class="buttons">
+          <a class="btn primary" href="join.html">Join the Club 🚀</a>
+          <a class="btn ghost" href="books.html">See Book Picks 📖</a>
+        </div>
+
+        <div class="miniGrid">
+          <div class="mini">
+            <h3>📅 Weekly Meetups</h3>
+            <p class="muted">Short, friendly, and fun discussions.</p>
+          </div>
+          <div class="mini">
+            <h3>🏆 Reading Badges</h3>
+            <p class="muted">Earn badges for streaks & reviews.</p>
+          </div>
+          <div class="mini">
+            <h3>🤝 Team Spirit</h3>
+            <p class="muted">Everyone can join at any level.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="side">
+        <div class="pill">💙 Blue • 🤍 White • 💚 Green</div>
+
+        <div class="stats">
+          <div class="stat"><b id="members">24</b><span>Members</span></div>
+          <div class="stat"><b id="meetings">6</b><span>Meetings</span></div>
+          <div class="stat"><b id="booksRead">18</b><span>Books Read</span></div>
+        </div>
+
+        <!-- Weekly Reading Counter -->
+        <div class="weekCounter">
+          <div class="weekTop">
+            <div>
+              <b>📈 Weekly Reading Counter</b>
+              <div class="muted" style="margin-top:4px;">
+                Week starts: <span id="weekStartLabel"></span>
+              </div>
+            </div>
+            <div class="bigNumber">
+              <span id="weekPages">0</span>
+              <small>pages</small>
+            </div>
+          </div>
+
+          <div class="counterBtns">
+            <button class="btn small ghost" type="button" onclick="addPages(5)">+5</button>
+            <button class="btn small ghost" type="button" onclick="addPages(10)">+10</button>
+            <button class="btn small ghost" type="button" onclick="addPages(20)">+20</button>
+            <button class="btn small danger" type="button" onclick="resetWeek()">Reset</button>
+          </div>
+
+          <div class="note">
+            This counter is saved on this device only.
+          </div>
+        </div>
+
+        <div class="note">
+          Tip: Want a simple “newsletter”? We can add a Google Form link later.
+        </div>
+      </aside>
+    </section>
+
+    <section class="card">
+      <h2>What we do</h2>
+      <ul class="list">
+        <li><b>Read:</b> We set a small goal (like 10–15 pages).</li>
+        <li><b>Share:</b> You tell us your favorite moment (no pressure!).</li>
+        <li><b>Shine:</b> We celebrate effort—every reader matters.</li>
+      </ul>
+    </section>
+
+    <footer class="footer">
+      <div>© <span id="year"></span> School Read Club</div>
+      <div class="muted">Made with 📚 + 💚</div>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // --- Weekly Reading Counter (pages) ---
+    const pagesEl = document.getElementById('weekPages');
+    const weekStartLabelEl = document.getElementById('weekStartLabel');
+
+    // Week start = Monday
+    function getWeekStartDate(d = new Date()){
+      const date = new Date(d);
+      const day = (date.getDay() + 6) % 7; // Monday=0 ... Sunday=6
+      date.setHours(0,0,0,0);
+      date.setDate(date.getDate() - day); // go back to Monday
+      return date;
+    }
+
+    function formatDate(d){
+      return d.toLocaleDateString(undefined, { year:'numeric', month:'short', day:'numeric' });
+    }
+
+    function getWeekKey(){
+      const ws = getWeekStartDate();
+      return `src_week_pages_${ws.getFullYear()}_${ws.getMonth()+1}_${ws.getDate()}`;
+    }
+
+    function loadWeek(){
+      const ws = getWeekStartDate();
+      weekStartLabelEl.textContent = formatDate(ws);
+
+      const key = getWeekKey();
+      const val = Number(localStorage.getItem(key) || 0);
+      pagesEl.textContent = String(val);
+    }
+
+    function saveWeek(val){
+      localStorage.setItem(getWeekKey(), String(val));
+    }
+
+    window.addPages = function(n){
+      const current = Number(pagesEl.textContent || 0);
+      const next = Math.max(0, current + n);
+      pagesEl.textContent = String(next);
+      saveWeek(next);
+    }
+
+    window.resetWeek = function(){
+      pagesEl.textContent = "0";
+      saveWeek(0);
+    }
+
+    loadWeek();
+  </script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>School Read Club | Join</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">📚</div>
+      <div>
+        <div class="club">School Read Club</div>
+        <div class="tag">Read • Share • Shine</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="books.html">Books</a>
+      <a class="active" href="join.html">Join</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <h1>Join the Club 🚀</h1>
+      <p class="muted">
+        Click the button to send an email to the club. You can say your name, grade, and your favorite book!
+      </p>
+
+      <div class="joinBox">
+        <div class="joinTips">
+          <h3>What to write in the email ✍️</h3>
+          <ul class="list">
+            <li>Your name</li>
+            <li>Your grade</li>
+            <li>Your favorite book (optional)</li>
+            <li>A book you want us to read</li>
+          </ul>
+        </div>
+
+        <div class="joinAction">
+          <div class="pill">Fast & easy</div>
+
+          <a class="btn primary big"
+             href="mailto:readingclub@school.com?subject=Joining%20School%20Read%20Club&body=Hi%20School%20Read%20Club!%0D%0A%0D%0AMy%20name%20is:%20%0D%0AMy%20grade%20is:%20%0D%0AMy%20favorite%20book%20is:%20%0D%0AA%20book%20I%20suggest:%20%0D%0A%0D%0AThank%20you!">
+            Join by Email ✉️
+          </a>
+
+          <p class="note">
+            If the button doesn’t open email on your device, copy the email address:
+            <b>readingclub@school.com</b>
+          </p>
+
+          <div class="buttons" style="margin-top:12px;">
+            <a class="btn ghost" href="books.html">See Books</a>
+            <a class="btn ghost" href="index.html">Home</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>© <span id="year"></span> School Read Club</div>
+      <div class="muted">Made with 📚 + 💚</div>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>School Read Club | Books</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">📚</div>
+      <div>
+        <div class="club">School Read Club</div>
+        <div class="tag">Read • Share • Shine</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a class="active" href="books.html">Books</a>
+      <a href="join.html">Join</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <h1>Book Picks 📖</h1>
+      <p class="muted">These are example categories. Replace them with your school library choices anytime!</p>
+
+      <div class="booksGrid">
+        <div class="bookCard">
+          <div class="cover">🧙‍♂️</div>
+          <div>
+            <h3>Fantasy Starter</h3>
+            <p class="muted">Big imagination • Easy chapters</p>
+          </div>
+        </div>
+
+        <div class="bookCard">
+          <div class="cover">🕵️‍♀️</div>
+          <div>
+            <h3>Mystery Mini</h3>
+            <p class="muted">Clues • Guess together</p>
+          </div>
+        </div>
+
+        <div class="bookCard">
+          <div class="cover">🚀</div>
+          <div>
+            <h3>Science & Space</h3>
+            <p class="muted">Cool facts • Fun learning</p>
+          </div>
+        </div>
+
+        <div class="bookCard">
+          <div class="cover">🌍</div>
+          <div>
+            <h3>Real Stories</h3>
+            <p class="muted">Inspiring • Great discussions</p>
+          </div>
+        </div>
+
+        <div class="bookCard">
+          <div class="cover">😂</div>
+          <div>
+            <h3>Funny Reads</h3>
+            <p class="muted">Light • Makes you smile</p>
+          </div>
+        </div>
+
+        <div class="bookCard">
+          <div class="cover">🧠</div>
+          <div>
+            <h3>Brain Boost</h3>
+            <p class="muted">Puzzles • Smart thinking</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="buttons" style="margin-top:14px;">
+        <a class="btn primary" href="join.html">Join & Suggest a Book ✅</a>
+        <a class="btn ghost" href="index.html">Back to Home</a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>© <span id="year"></span> School Read Club</div>
+      <div class="muted">Made with 📚 + 💚</div>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
